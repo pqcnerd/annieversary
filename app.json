@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "LoveNotes",
+    "slug": "lovenotes",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.lovenotes.app",
+      "buildNumber": "1",
+      "googleServicesFile": "./native/ios/LoveNotes/GoogleService-Info.plist",
+      "entitlements": {
+        "com.apple.security.application-groups": ["group.com.lovenotes.app"]
+      }
+    },
+    "android": {
+      "package": "com.lovenotes.app",
+      "googleServicesFile": "./native/android/app/google-services.json"
+    },
+    "plugins": [
+      "@react-native-firebase/app",
+      "./plugins/withLoveNotesAndroidWidget",
+      "expo-notifications"
+    ]
+  }
+}
