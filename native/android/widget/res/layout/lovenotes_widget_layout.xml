@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="8dp"
+    android:background="#FFF5F5">
+
+    <!-- Drawing image -->
+    <ImageView
+        android:id="@+id/widget_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/widget_from"
+        android:layout_marginBottom="4dp"
+        android:scaleType="fitCenter"
+        android:visibility="gone"
+        android:contentDescription="Love note drawing" />
+
+    <!-- From label -->
+    <TextView
+        android:id="@+id/widget_from"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:text="From your love 💕"
+        android:textSize="11sp"
+        android:textColor="#E8587A"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:paddingTop="4dp" />
+
+    <!-- Empty state -->
+    <LinearLayout
+        android:id="@+id/widget_empty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="💌"
+            android:textSize="36sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="LoveNotes"
+            android:textSize="14sp"
+            android:textColor="#E8587A"
+            android:fontFamily="sans-serif-bold"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Waiting for a note..."
+            android:textSize="11sp"
+            android:textColor="#AAAAAA"
+            android:layout_marginTop="4dp" />
+    </LinearLayout>
+
+</RelativeLayout>

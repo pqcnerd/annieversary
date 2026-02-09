@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:updatePeriodMillis="900000"
+    android:initialLayout="@layout/lovenotes_widget_layout"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:previewImage="@mipmap/ic_launcher"
+    android:description="@string/widget_description" />
+
+<!--
+    ============================================
+    ADD THE FOLLOWING TO YOUR AndroidManifest.xml
+    inside the <application> tag:
+    ============================================
+
+    <receiver
+        android:name=".widget.LoveNotesWidget"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        </intent-filter>
+        <meta-data
+            android:name="android.appwidget.provider"
+            android:resource="@xml/lovenotes_widget_info" />
+    </receiver>
+
+    ============================================
+    ADD TO res/values/strings.xml:
+    ============================================
+
+    <string name="widget_description">See drawings from your partner</string>
+-->

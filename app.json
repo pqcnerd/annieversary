@@ -5,14 +5,18 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.lovenotes.app",
       "buildNumber": "1",
       "googleServicesFile": "./native/ios/LoveNotes/GoogleService-Info.plist",
       "entitlements": {
-        "com.apple.security.application-groups": ["group.com.lovenotes.app"]
+        "com.apple.security.application-groups": [
+          "group.com.lovenotes.app"
+        ]
       }
     },
     "android": {
@@ -23,6 +27,11 @@
       "@react-native-firebase/app",
       "./plugins/withLoveNotesAndroidWidget",
       "expo-notifications"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "aa940cef-9335-4e3d-997b-4493f9fc4731"
+      }
+    }
   }
 }

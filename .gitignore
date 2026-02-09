@@ -5,14 +5,22 @@ node_modules/
 android/
 ios/
 
+# Keep our source native inputs tracked
+!native/
+!native/android/
+!native/android/app/
+!native/android/app/google-services.json
+!native/android/widget/
+!native/ios/
+!native/ios/LoveNotes/
+!native/ios/LoveNotes/GoogleService-Info.plist
+
 # Local Android config
 android/local.properties
 
-# Firebase config (contains project identifiers / keys)
-google-services.json
-GoogleService-Info.plist
-native/android/app/google-services.json
-native/ios/LoveNotes/GoogleService-Info.plist
+# Firebase config (needed for cloud builds)
+# NOTE: These typically contain project identifiers (and may include API keys).
+# We are committing them because you requested it.
 
 # OS/editor
 .DS_Store

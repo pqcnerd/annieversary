@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "987007315885",
+    "firebase_url": "https://lovenotes-f8061-default-rtdb.firebaseio.com",
+    "project_id": "lovenotes-f8061",
+    "storage_bucket": "lovenotes-f8061.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:987007315885:android:a4512f240f5c822d9cfb24",
+        "android_client_info": {
+          "package_name": "com.lovenotes.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCObvKbosxqUUp3jPGHc9ycHJ579RSkSoU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
