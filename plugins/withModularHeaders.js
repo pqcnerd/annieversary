@@ -12,10 +12,18 @@ module.exports = function withModularHeaders(config) {
       );
       let contents = fs.readFileSync(podfilePath, "utf-8");
 
+      const additions = [];
       if (!contents.includes("use_frameworks!")) {
+        additions.push("use_frameworks! :linkage => :static");
+      }
+      if (!contents.includes("use_modular_headers!")) {
+        additions.push("use_modular_headers!");
+      }
+
+      if (additions.length > 0) {
         contents = contents.replace(
           /platform :ios.*\n/,
-          (match) => match + "use_frameworks! :linkage => :static\n"
+          (match) => match + additions.join("\n") + "\n"
         );
       }
 
