@@ -24,14 +24,6 @@
       "googleServicesFile": "./native/android/app/google-services.json"
     },
     "plugins": [
-      [
-        "expo-build-properties",
-        {
-          "ios": {
-            "useFrameworks": "static"
-          }
-        }
-      ],
       "./plugins/withLoveNotesAndroidWidget",
       "expo-notifications"
     ],
@@ -42,3 +34,4 @@
     }
   }
 }
+  
