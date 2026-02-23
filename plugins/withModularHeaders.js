@@ -11,13 +11,22 @@ module.exports = function withModularHeaders(config) {
         "Podfile"
       );
       let contents = fs.readFileSync(podfilePath, "utf-8");
-      if (!contents.includes("use_modular_headers!")) {
+
+      if (!contents.includes("use_frameworks!")) {
         contents = contents.replace(
           /platform :ios.*\n/,
-          (match) => match + "use_modular_headers!\n"
+          (match) => match + "use_frameworks! :linkage => :static\n"
         );
-        fs.writeFileSync(podfilePath, contents);
       }
+
+      if (!contents.includes("Wnon-modular-include-in-framework-module")) {
+        contents = contents.replace(
+          /post_install do \|installer\|/,
+          `post_install do |installer|\n    installer.pods_project.targets.each do |target|\n      target.build_configurations.each do |config|\n        config.build_settings['OTHER_CFLAGS'] ||= ['$(inherited)']\n        config.build_settings['OTHER_CFLAGS'] << '-Wno-non-modular-include-in-framework-module'\n      end\n    end`
+        );
+      }
+
+      fs.writeFileSync(podfilePath, contents);
       return config;
     },
   ]);
