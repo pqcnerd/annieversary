@@ -12,6 +12,11 @@ module.exports = function withModularHeaders(config) {
       );
       let contents = fs.readFileSync(podfilePath, "utf-8");
 
+      // Add RNFirebase static framework flag at the very top
+      if (!contents.includes("$RNFirebaseAsStaticFramework")) {
+        contents = "$RNFirebaseAsStaticFramework = true\n" + contents;
+      }
+
       const additions = [];
       if (!contents.includes("use_frameworks!")) {
         additions.push("use_frameworks! :linkage => :static");
