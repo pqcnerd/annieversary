@@ -19,6 +19,7 @@
       "googleServicesFile": "./native/android/app/google-services.json"
     },
     "plugins": [
+      "./plugins/withModularHeaders",
       "./plugins/withLoveNotesAndroidWidget",
       "expo-notifications"
     ],
