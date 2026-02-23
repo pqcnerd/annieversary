@@ -24,7 +24,14 @@
       "googleServicesFile": "./native/android/app/google-services.json"
     },
     "plugins": [
-      "@react-native-firebase/app",
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static"
+          }
+        }
+      ],
       "./plugins/withLoveNotesAndroidWidget",
       "expo-notifications"
     ],
