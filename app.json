@@ -10,14 +10,9 @@
     ],
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.lovenotes.app",
+      "bundleIdentifier": "com.mikemu.annieversary.app",
       "buildNumber": "1",
-      "googleServicesFile": "./native/ios/LoveNotes/GoogleService-Info.plist",
-      "entitlements": {
-        "com.apple.security.application-groups": [
-          "group.com.lovenotes.app"
-        ]
-      }
+      "googleServicesFile": "./native/ios/LoveNotes/GoogleService-Info.plist"
     },
     "android": {
       "package": "com.lovenotes.app",
