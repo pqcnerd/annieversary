@@ -9,6 +9,10 @@ import { StatusBar } from "react-native";
 import PairingScreen from "./src/screens/PairingScreen";
 import DrawingScreen from "./src/screens/DrawingScreen";
 import GalleryScreen from "./src/screens/GalleryScreen";
+import GamesScreen from "./src/screens/GamesScreen";
+import DrawGuessScreen from "./src/screens/games/DrawGuessScreen";
+import WouldYouRatherScreen from "./src/screens/games/WouldYouRatherScreen";
+import CouplesQuizScreen from "./src/screens/games/CouplesQuizScreen";
 import { getCurrentRoom } from "./src/services/sync";
 
 const Stack = createNativeStackNavigator();
@@ -53,6 +57,34 @@ export default function App() {
           options={{
             title: "Our Gallery 💕",
             headerBackTitle: "Draw",
+          }}
+        />
+        <Stack.Screen
+          name="Games"
+          component={GamesScreen}
+          options={{
+            title: "Couples Games 🎮",
+          }}
+        />
+        <Stack.Screen
+          name="DrawGuess"
+          component={DrawGuessScreen}
+          options={{
+            title: "Draw & Guess",
+          }}
+        />
+        <Stack.Screen
+          name="WouldYouRather"
+          component={WouldYouRatherScreen}
+          options={{
+            title: "Would You Rather",
+          }}
+        />
+        <Stack.Screen
+          name="CouplesQuiz"
+          component={CouplesQuizScreen}
+          options={{
+            title: "Couples Quiz",
           }}
         />
       </Stack.Navigator>

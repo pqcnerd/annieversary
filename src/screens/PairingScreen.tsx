@@ -120,7 +120,7 @@ export default function PairingScreen({ navigation }: any) {
       <View style={styles.container}>
         <View style={styles.heroSection}>
           <Text style={styles.heartEmoji}>💌</Text>
-          <Text style={styles.title}>LoveNotes</Text>
+          <Text style={styles.title}>Annieversary</Text>
           <Text style={styles.subtitle}>
             Draw little notes that appear on{"\n"}your partner's home screen
           </Text>

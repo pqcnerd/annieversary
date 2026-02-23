@@ -205,27 +205,33 @@ export default function DrawingScreen({ navigation }: any) {
 
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity
-          onPress={handleBackToHome}
-          style={styles.homeButton}
-          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-        >
-          <Text style={styles.homeButtonText}>← Home</Text>
-        </TouchableOpacity>
+        <Text style={styles.title}>Annieversary</Text>
+        <View style={styles.headerActions}>
+          <TouchableOpacity
+            onPress={handleBackToHome}
+            style={styles.topButton}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          >
+            <Text style={styles.topButtonText}>← Home</Text>
+          </TouchableOpacity>
 
-        <TouchableOpacity
-          onPress={handleOpenInbox}
-          style={styles.inboxButton}
-          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-        >
-          <Text style={styles.inboxButtonText}>Inbox</Text>
-          {lastReceived && <View style={styles.inboxDot} />}
-        </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => navigation.navigate("Games")}
+            style={styles.topButton}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          >
+            <Text style={styles.topButtonText}>Games 🎮</Text>
+          </TouchableOpacity>
 
-        <Text style={styles.title}>LoveNotes</Text>
-        <Text style={styles.subtitle}>
-          {partnerName ? `Drawing for ${partnerName} 💕` : "Draw something lovely"}
-        </Text>
+          <TouchableOpacity
+            onPress={handleOpenInbox}
+            style={styles.topButton}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          >
+            <Text style={styles.topButtonText}>Inbox</Text>
+            {lastReceived && <View style={styles.inboxDot} />}
+          </TouchableOpacity>
+        </View>
       </View>
 
       {/* Background color selector */}
@@ -302,43 +308,35 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#FFF8F9",
-    paddingTop: 60,
-    paddingHorizontal: 24,
+    paddingTop: 52,
+    paddingHorizontal: 20,
   },
   header: {
     alignItems: "center",
-    marginBottom: 16,
+    marginBottom: 12,
   },
-  homeButton: {
-    position: "absolute",
-    left: 0,
-    top: 6,
+  headerActions: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 8,
+    marginTop: 10,
+  },
+  topButton: {
     paddingVertical: 8,
-    paddingHorizontal: 10,
+    paddingHorizontal: 12,
     borderRadius: 12,
     backgroundColor: "rgba(0,0,0,0.05)",
+    minWidth: 92,
+    justifyContent: "center",
+    alignItems: "center",
+    flexDirection: "row",
+    gap: 8,
   },
-  homeButtonText: {
+  topButtonText: {
     fontSize: 14,
     fontWeight: "700",
     color: "#E8587A",
-  },
-  inboxButton: {
-    position: "absolute",
-    right: 0,
-    top: 6,
-    paddingVertical: 8,
-    paddingHorizontal: 10,
-    borderRadius: 12,
-    backgroundColor: "rgba(0,0,0,0.05)",
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-  },
-  inboxButtonText: {
-    fontSize: 14,
-    fontWeight: "700",
-    color: "#1A1A2E",
   },
   inboxDot: {
     width: 8,
@@ -351,11 +349,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     color: "#1A1A2E",
     letterSpacing: -0.5,
-  },
-  subtitle: {
-    fontSize: 15,
-    color: "#888",
-    marginTop: 4,
   },
   bgColorRow: {
     flexDirection: "row",
@@ -392,11 +385,11 @@ const styles = StyleSheet.create({
   },
   sendButton: {
     backgroundColor: "#E8587A",
-    paddingVertical: 16,
+    paddingVertical: 14,
     borderRadius: 16,
     alignItems: "center",
-    marginTop: 16,
-    marginBottom: 32,
+    marginTop: 12,
+    marginBottom: 20,
     shadowColor: "#E8587A",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
@@ -408,7 +401,7 @@ const styles = StyleSheet.create({
   },
   sendText: {
     color: "#FFF",
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: "700",
     letterSpacing: 0.3,
   },
